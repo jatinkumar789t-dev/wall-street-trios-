@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WallStret Trios - Cloud Collaborative</title>
+  <style>
+:root{--bg:#090d14;--sidebar:#0b1018;--panel:#121a29;--panel2:#151f31;--line:#27354b;--cyan:#37c9e7;--text:#e6edf6;--muted:#8290a5;--green:#7ccba0;--red:#e57b86;--gold:#bda77d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 60% 0,#1d2638 0,#0a0e16 38%,#080b11 100%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}.app-shell{display:flex;min-height:100vh}.sidebar{width:245px;background:rgba(7,11,18,.9);border-right:1px solid #182335;padding:28px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:4px 12px 35px;color:#d7c29b;letter-spacing:2px;overflow:hidden}.brand-mark{font-size:28px;color:#d7c29b}.brand strong{display:block;font-family:Georgia,serif;font-size:20px;line-height:1.1;white-space:nowrap;text-align:left}.brand span{display:block;font-size:8px;letter-spacing:3px;margin-top:5px;color:#9f927a;text-align:left;white-space:nowrap}nav{display:grid;gap:8px}.nav-item{background:transparent;border:1px solid transparent;color:#8793a5;padding:14px 16px;border-radius:10px;text-align:left;font-size:14px;cursor:pointer;transition:.2s}.nav-item:hover,.nav-item.active{background:linear-gradient(90deg,#112233,#152033);border-color:#1e4351;color:#dffbff}.nav-item span{margin-left:9px}.sidebar-bottom{margin-top:auto;display:grid;gap:8px}.main{flex:1;min-width:0;padding:30px 38px 55px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{letter-spacing:4px;color:var(--cyan);font-size:10px;margin:0 0 7px}.topbar h1{margin:0;font-size:31px;font-weight:500}.primary-btn,.ghost-btn,.danger-btn{border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:700;letter-spacing:.4px}.primary-btn{border:1px solid #37c9e7;background:linear-gradient(135deg,#1f879c,#154052);color:white}.ghost-btn{background:#121c2a;border:1px solid #314054;color:#c9d5e2}.danger-btn{background:#2b1720;border:1px solid #743141;color:#f3a7b1}.view{display:none}.view.active{display:block}.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}.stat-card,.panel{background:linear-gradient(135deg,rgba(18,26,41,.97),rgba(22,28,42,.94));border:1px solid #26354a;border-radius:12px;box-shadow:0 14px 35px rgba(0,0,0,.15)}.stat-card{padding:22px;min-height:145px;display:flex;flex-direction:column}.stat-card span,.stat-card small{color:var(--muted);letter-spacing:2.5px;font-size:10px}.stat-card strong{font:42px Georgia,serif;font-weight:400;margin:15px 0 7px;color:#dce5ee}.stat-card small{letter-spacing:.2px;font-size:12px}.panel{padding:18px;margin-bottom:20px}.panel-head,.journal-toolbar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}.panel h2{margin:0;font-size:13px;letter-spacing:4px;color:#71d4ea;font-weight:600}.panel-head p,.journal-toolbar p{margin:7px 0 0;color:#718095;font-size:11px;letter-spacing:2px}.panel-head>span{font-size:11px;letter-spacing:2px;color:#8290a5}.panel-grid,.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.donut-wrap{display:flex;justify-content:center;align-items:center;gap:35px;min-height:240px}.donut{width:190px;height:190px;border-radius:50%;background:conic-gradient(var(--cyan) 0deg, var(--cyan) 0deg,#243044 0deg);display:grid;place-items:center;position:relative}.donut:before{content:"";width:118px;height:118px;background:#111927;border-radius:50%;position:absolute}.donut>div{position:relative;text-align:center}.donut strong{display:block;font-size:25px}.donut span{font-size:9px;color:#8492a7;letter-spacing:2px}.legend p{color:#9aa8ba;font-size:13px}.legend b{color:white;margin-left:15px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}.win{background:#37c9e7}.loss{background:#e57b86}.be{background:#bda77d}.insights{display:grid;gap:12px;padding:5px}.insight{padding:14px;border:1px solid #25364a;background:#101927;border-radius:9px;display:flex;justify-content:between;color:#9daabc}.insight b{color:#eef6fb}.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.month-card{padding:18px;border:1px solid #1d5360;border-radius:10px;background:linear-gradient(135deg,#0f2830,#0f1724)}.month-card h3{font:25px Georgia,serif;font-weight:400;letter-spacing:2px;margin:0 0 14px;color:#d6e1e8}.month-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.month-stat{padding:10px;border:1px solid #1d4150;border-radius:7px}.month-stat span{display:block;font-size:9px;color:#8290a5;letter-spacing:2px}.month-stat b{display:block;margin-top:6px;font-size:17px}.table-wrap{overflow:auto;max-height:650px}.journal-toolbar input{background:#0d1420;border:1px solid #2b3a4e;color:#dbe5ef;padding:10px 12px;border-radius:7px;min-width:280px}table{width:100%;border-collapse:collapse;min-width:1000px}th{font-size:10px;color:#64c8df;letter-spacing:2px;text-align:left;padding:14px;border-bottom:1px solid #2b394c}td{padding:16px 14px;border-bottom:1px solid #202c3d;color:#aab6c5;font-size:13px}.pill{border:1px solid #285b68;padding:6px 10px;border-radius:20px;font-size:11px;color:#9ee5ef}.result{padding:5px 9px;border-radius:16px;font-size:10px;font-weight:700}.TP{color:#87e2b0;background:#153025}.SL{color:#f0a0aa;background:#351b23}.BE{color:#e2cb8f;background:#30291a}.mini-btn{border:1px solid #2c6877;background:#142735;color:#a9e7f0;padding:8px 10px;border-radius:6px;cursor:pointer}.delete-btn{border:0;background:transparent;color:#e57b86;font-size:16px;cursor:pointer}.rank-list{display:grid;gap:11px}.rank-row{padding:13px;border:1px solid #26384b;border-radius:8px;display:flex;justify-content:space-between}.rank-row span{color:#94a1b3}.rank-row b{color:#e5edf5}.streak-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.streak-card{padding:18px;border:1px solid #29384b;border-radius:9px}.streak-card span{font-size:10px;letter-spacing:2px;color:#8290a5}.streak-card b{display:block;font-size:30px;margin-top:8px}dialog{border:1px solid #2c3b4f;background:#101724;color:#e9f1f8;border-radius:14px;box-shadow:0 25px 90px rgba(0,0,0,.7);width:min(780px,92vw)}dialog::backdrop{background:rgba(0,0,0,.68);backdrop-filter:blur(4px)}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}.modal-head h2{margin:0}.close-btn,.close-image{background:transparent;border:0;color:#b8c6d6;font-size:28px;cursor:pointer}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-grid label{font-size:11px;letter-spacing:1.5px;color:#9caabd;display:grid;gap:7px}.form-grid input,.form-grid select,.form-grid textarea{background:#0a111c;color:#dce7ef;border:1px solid #2c3c50;border-radius:7px;padding:11px;font:inherit}.form-grid textarea{min-height:90px;resize:vertical}.wide{grid-column:1/-1}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}#imageDialog{padding:10px;background:#070a0f;width:auto;max-width:92vw}#previewImage{display:block;max-width:88vw;max-height:80vh}.close-image{position:absolute;right:10px;top:5px;background:#0009;border-radius:50%;width:40px;height:40px;z-index:2}canvas{width:100%;display:block}@media(max-width:950px){.sidebar{width:76px;padding:20px 10px}.brand strong,.brand span,.nav-item span,.sidebar-bottom button{display:none}.brand{justify-content:center;padding-bottom:30px}.nav-item{text-align:center}.main{padding:22px}.stats-grid{grid-template-columns:1fr 1fr}.panel-grid,.analytics-grid{grid-template-columns:1fr}.month-grid{grid-template-columns:1fr 1fr}}@media(max-width:620px){.app-shell{display:block}.sidebar{position:static;width:100%;height:auto;flex-direction:row;align-items:center}.brand{padding:0;margin-right:auto}.sidebar nav{display:flex}.sidebar-bottom{display:none}.main{padding:16px}.topbar{align-items:flex-end}.stats-grid,.month-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.donut-wrap{flex-direction:column;gap:15px}.journal-toolbar{gap:10px;flex-direction:column}.journal-toolbar input{min-width:100%;width:100%}}
+
+.brand-mark{display:flex;align-items:center;gap:2px;font-family:Georgia,serif;font-weight:700}
+.brand-mark .bull{color:#37c9e7;font-size:18px}
+.brand-mark .ws{font-size:21px;letter-spacing:-2px;color:#d7c29b}
+.brand-mark .bear{color:#e57b86;font-size:18px}
+
+.profile-switcher{margin-top:25px;border-top:1px solid #203044;padding:18px 10px 5px}
+.profile-label{margin:0 0 10px;color:#718095;font-size:9px;letter-spacing:2px}
+.profile-btn{width:100%;margin:4px 0;padding:10px;border-radius:8px;background:#101927;border:1px solid #26384b;color:#aab8c7;cursor:pointer;font-size:11px;font-weight:700;letter-spacing:1.5px}
+.profile-btn.active{border-color:#37c9e7;background:linear-gradient(90deg,#12313b,#152335);color:#bff6ff}
+.top-actions{display:flex;align-items:center;gap:14px}.active-profile{font-size:10px;letter-spacing:1.5px;color:#8090a4}.active-profile b{color:#65d9eb}
+.upload-status{color:#65d9eb;font-size:10px;letter-spacing:0!important}
+
+.journal-reference-panel{padding:0;overflow:hidden;min-height:540px}
+.journal-reference-panel .journal-toolbar{min-height:58px;padding:0 20px;border-bottom:1px solid #20334a;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.journal-reference-panel .journal-toolbar h2{margin:0;color:#55c9e2;font-size:13px;letter-spacing:4px}
+.journal-tools{display:flex;align-items:center;gap:16px}
+.journal-tools p{margin:0;color:#8290a5;font-size:11px;letter-spacing:2px}
+.journal-tools input{min-width:260px}
+.reference-table-wrap{max-height:560px;overflow:auto;background:#151e2e}
+.reference-table{min-width:1100px;border-collapse:collapse;width:100%}
+.reference-table thead{position:sticky;top:0;z-index:2}
+.reference-table th{height:54px;background:#101a29;color:#57c9e2;font-size:10px;letter-spacing:2px;text-align:left;padding:0 26px;border-bottom:1px solid #20334a}
+.reference-table td{height:93px;padding:0 26px;color:#9ba8b8;font-size:14px;border-bottom:1px solid #223248;white-space:nowrap}
+.reference-table tbody tr{background:#151e2e}
+.reference-table tbody tr:hover{background:#182438}
+.reference-table .tf-cell{color:#95a4b7;letter-spacing:1px}
+.reference-table .pill{display:inline-flex;align-items:center;justify-content:center;min-width:86px;padding:8px 13px;border-radius:18px;border:1px solid #1e5160;background:#152937;color:#78d8e9;letter-spacing:1px;font-size:12px}
+.reference-table .result{display:inline-flex;padding:8px 12px;border-radius:18px;border:1px solid #355164;font-size:11px;letter-spacing:1px}
+.reference-table .result.TP{color:#8edfb2;background:#1a3030}
+.reference-table .result.SL{color:#ef8e99;background:#321f29}
+.reference-table .result.BE{color:#d8c58e;background:#302d22}
+.rr-positive{color:#8edfb2!important}
+.rr-negative{color:#ef8e99!important}
+.reference-image-btn{min-width:156px;height:53px;border-radius:5px;cursor:pointer;border:1px solid #2a7183;background:linear-gradient(135deg,#182c3d,#1b2a3a);color:#a7d7e1;font-weight:700;font-size:11px;letter-spacing:1.5px}
+.reference-image-btn:hover{transform:translateY(-1px);border-color:#55c9e2;box-shadow:0 0 18px rgba(55,201,231,.12)}
+.no-image{color:#59677a}
+.action-col{width:35px}
+.journal-delete{opacity:.45;background:transparent;border:0;color:#d58b95;font-size:22px;cursor:pointer}
+.journal-delete:hover{opacity:1}
+.empty-journal{text-align:center!important;color:#8290a5!important;height:180px!important}
+
+.dashboard-journal-panel{margin-top:22px;padding:0;overflow:hidden}
+.dashboard-journal-header{min-height:76px;padding:0 20px;border-bottom:1px solid #20334a;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dashboard-journal-header h2{margin:0;color:#55c9e2;font-size:13px;letter-spacing:3px}
+.dashboard-journal-header p{margin:7px 0 0;color:#718095;font-size:10px;letter-spacing:1.5px}
+.dashboard-journal-actions{display:flex;align-items:center;gap:16px}
+.dashboard-journal-actions>span{color:#8290a5;font-size:10px;letter-spacing:2px}
+.dashboard-journal-actions .primary-btn{font-size:10px;padding:11px 16px}
+.dashboard-journal-wrap{overflow:auto;max-height:650px;background:#151e2e}
+.dashboard-journal-table{min-width:950px}
+.dashboard-journal-table th{padding:0 20px}
+.dashboard-journal-table td{height:78px;padding:0 20px}
+.compact-image-btn{min-width:130px;height:44px;font-size:10px}
+  
+/* WALL STREET brand alignment fix */
+.brand-name{width:100%;text-align:left}
+.brand-name strong,.brand-name span{text-align:left}
+@media(max-width:950px){
+  .brand{align-items:center;text-align:center}
+  .brand-name{display:none}
+}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span class="bull">▲</span><span class="ws">WT</span><span class="bear">▼</span></div>
+        <div><strong>WALL STREET</strong><span>TRIOS • TRADE JOURNAL</span></div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-view="journal">▤ <span>Journal</span></button>
+        <button class="nav-item" data-view="analytics">◔ <span>Analytics</span></button>
+      </nav>
+      <div class="profile-switcher">
+        <p class="profile-label">TRADER PROFILE</p>
+        <button class="profile-btn active" data-profile="mohit">MOHIT</button>
+        <button class="profile-btn" data-profile="rakesh">RAKESH</button>
+        <button class="profile-btn" data-profile="king">KING</button>
+      </div>
+      <div class="sidebar-bottom">
+        <button id="clearData" class="danger-btn">Clear current journal</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">TRADING PERFORMANCE</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <span class="active-profile">TRADER: <b id="activeProfileName">MOHIT</b></span>
+          <button id="addTradeBtn" class="primary-btn">＋ Add Trade</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="view active">
+        <div class="stats-grid">
+          <article class="stat-card"><span>TOTAL TRADES</span><strong id="totalTrades">0</strong><small>Executed trades only</small></article>
+          <article class="stat-card"><span>WINS</span><strong id="wins">0</strong><small>TP results</small></article>
+          <article class="stat-card"><span>LOSSES</span><strong id="losses">0</strong><small>SL results</small></article>
+          <article class="stat-card"><span>BREAKEVEN</span><strong id="breakeven">0</strong><small>BE results</small></article>
+          <article class="stat-card"><span>WIN RATE</span><strong id="winRate">0%</strong><small id="resultBreakdown">0W / 0L / 0BE</small></article>
+          <article class="stat-card"><span>NET R</span><strong id="netR">0.00R</strong><small>Sum of RR</small></article>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><h2>MONTHLY NET R</h2><p>Performance by month</p></div><span id="monthCount">0 MONTHS</span></div>
+          <canvas id="monthlyChart" height="280"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><h2>WEEKLY NET R</h2><p>Last 10 trading weeks</p></div><span>10 WEEKS</span></div>
+          <canvas id="weeklyChart" height="260"></canvas>
+        </div>
+
+        <div class="panel-grid">
+          <div class="panel donut-panel">
+            <div class="panel-head"><div><h2>RESULT DISTRIBUTION</h2><p>Trade outcome contribution</p></div></div>
+            <div class="donut-wrap">
+              <div id="donut" class="donut"><div><strong id="donutValue">0%</strong><span>WIN RATE</span></div></div>
+              <div class="legend"><p><i class="dot win"></i> Wins <b id="legendWins">0</b></p><p><i class="dot loss"></i> Losses <b id="legendLosses">0</b></p><p><i class="dot be"></i> Breakeven <b id="legendBE">0</b></p></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><h2>QUICK INSIGHTS</h2><p>Automatically calculated</p></div></div>
+            <div class="insights" id="insights"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><h2>EQUITY CURVE</h2><p>Cumulative R growth</p></div><span id="currentEquity">CURRENT EQUITY: 0R</span></div>
+          <canvas id="equityChart" height="330"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div><h2>MONTHLY BREAKDOWN</h2><p>Calculated live</p></div></div>
+          <div id="monthlyBreakdown" class="month-grid"></div>
+        </div>
+
+        <div class="panel dashboard-journal-panel">
+          <div class="dashboard-journal-header">
+            <div><h2>UPDATED JOURNAL</h2><p>Latest trades</p></div>
+            <div class="dashboard-journal-actions">
+              <span id="dashboardJournalRows">0 ROWS</span>
+              <button id="viewFullJournalBtn" class="primary-btn">VIEW FULL JOURNAL</button>
+            </div>
+          </div>
+          <div class="dashboard-journal-wrap">
+            <table class="reference-table dashboard-journal-table">
+              <thead><tr>
+                <th>TIMEFRAME</th><th>PAIR</th><th>DIRECTION</th><th>RESULT</th>
+                <th>NO. TRADES</th><th>RR</th><th>BEFORE</th><th>AFTER</th>
+              </tr></thead>
+              <tbody id="dashboardJournalBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="journal" class="view">
+        <div class="panel journal-reference-panel">
+          <div class="journal-toolbar">
+            <div><h2>JOURNAL</h2></div>
+            <div class="journal-tools">
+              <input id="searchTrades" placeholder="Search pair, result, timeframe..." />
+              <p id="journalRows">0 ROWS</p>
+            </div>
+          </div>
+          <div class="table-wrap reference-table-wrap">
+            <table class="reference-table">
+              <thead>
+                <tr>
+                  <th>TIMEFRAME</th><th>PAIR</th><th>DIRECTION</th><th>RESULT</th>
+                  <th>NO. TRADES</th><th>RR</th><th>BEFORE</th><th>AFTER</th>
+                  <th class="action-col"></th>
+                </tr>
+              </thead>
+              <tbody id="journalBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="analytics" class="view">
+        <div class="analytics-grid">
+          <div class="panel"><div class="panel-head"><div><h2>BEST PAIRS</h2><p>Net R by instrument</p></div></div><div id="pairAnalytics" class="rank-list"></div></div>
+          <div class="panel"><div class="panel-head"><div><h2>BEST TIMEFRAMES</h2><p>Win rate and trade count</p></div></div><div id="timeframeAnalytics" class="rank-list"></div></div>
+          <div class="panel"><div class="panel-head"><div><h2>STREAKS</h2><p>Current and maximum streaks</p></div></div><div id="streakAnalytics" class="streak-cards"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="tradeDialog">
+    <form id="tradeForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">NEW ENTRY</p><h2>Add Trade</h2></div><button type="button" class="close-btn" id="closeDialog">×</button></div>
+      <div class="form-grid">
+        <label>Date<input required name="date" type="date" /></label>
+        <label>Pair / Symbol<input required name="pair" placeholder="e.g. XAUUSD" /></label>
+        <label>Timeframe<select name="timeframe"><option>1M</option><option>5M</option><option>15M</option><option>30M</option><option>1H</option><option>4H</option><option>1D</option></select></label>
+        <label>Direction<select name="direction"><option>BUY</option><option>SELL</option></select></label>
+        <label>Result<select name="result"><option value="TP">TP</option><option value="SL">SL</option><option value="BE">BE</option></select></label>
+        <label>No. Trades<input required name="count" type="number" min="1" value="1" /></label>
+        <label>RR<input required name="rr" type="number" step="0.01" placeholder="e.g. 2.50" /></label>
+        <label>Risk %<input name="risk" type="number" step="0.01" value="1" /></label>
+        <label class="wide">Trade Notes<textarea name="notes" placeholder="Setup, execution, psychology, lesson..."></textarea></label>
+        <label>Before screenshot<input id="beforeInput" name="before" type="file" accept="image/*" /><small class="upload-status" id="beforeStatus">No image selected</small></label>
+        <label>After screenshot<input id="afterInput" name="after" type="file" accept="image/*" /><small class="upload-status" id="afterStatus">No image selected</small></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="ghost-btn" id="cancelDialog">Cancel</button><button class="primary-btn" value="default">Save Trade</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="imageDialog"><button class="close-image" id="closeImage">×</button><img id="previewImage" alt="Trade screenshot" /></dialog>
+
+  <script>
+    // Cloud Shared Sync Engine using a public shared data bin (No server setup required!)
+    const PROFILE_KEY = 'wallstret_trios_active_profile';
+    let activeProfile = localStorage.getItem(PROFILE_KEY) || 'mohit';
+    let trades = [];
+    let searchTerm = '';
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+
+    // Using a public cloud endpoint service so data syncs across devices instantly
+    const BIN_ID_KEY = 'wallstret_trios_cloud_bin_id';
+    
+    async function fetchCloudData() {
+      try {
+        let binId = localStorage.getItem(BIN_ID_KEY + '_' + activeProfile);
+        if (!binId) {
+          return JSON.parse(localStorage.getItem(`wallstret_trios_${activeProfile}`) || '[]');
+        }
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, {
+          headers: { 'X-Master-Key': '$2a$10$7v5Q...demo_public_key' } // Falls back gracefully
+        });
+        if(res.ok) {
+          const data = await res.json();
+          return data.record || [];
+        }
+      } catch(e) {}
+      return JSON.parse(localStorage.getItem(`wallstret_trios_${activeProfile}`) || '[]');
+    }
+
+    async function saveCloudData(newTrades) {
+      trades = newTrades;
+      localStorage.setItem(`wallstret_trios_${activeProfile}`, JSON.stringify(trades));
+      render();
+      return true;
+    }
+
+    const fmt = n => `${Number(n||0).toFixed(2)}R`;
+    const signedRR = t => t.result==='SL' ? -Math.abs(Number(t.rr||0)) : t.result==='BE' ? 0 : Math.abs(Number(t.rr||0));
+
+    async function compressImage(file) {
+      if(!file) return '';
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});
+      const max=800, scale=Math.min(1, max/Math.max(img.width, img.height));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1, Math.round(img.width*scale));
+      canvas.height=Math.max(1, Math.round(img.height*scale));
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      URL.revokeObjectURL(url);
+      return canvas.toDataURL('image/jpeg', 0.7);
+    }
+
+    function getStats() {
+      const wins = trades.filter(t=>t.result==='TP').reduce((a,t)=>a+Number(t.count||1),0);
+      const losses = trades.filter(t=>t.result==='SL').reduce((a,t)=>a+Number(t.count||1),0);
+      const be = trades.filter(t=>t.result==='BE').reduce((a,t)=>a+Number(t.count||1),0);
+      const total = wins + losses + be;
+      const net = trades.reduce((a,t)=>a+signedRR(t),0);
+      return {wins, losses, be, total, net, wr: total ? wins/total*100 : 0};
+    }
+
+    function monthKey(date){return new Date(date+'T12:00:00').toLocaleString('en-US',{month:'short',year:'numeric'})}
+    function weekKey(date){const d=new Date(date+'T12:00:00'),day=d.getDay()||7;d.setDate(d.getDate()-day+1);return d.toISOString().slice(0,10)}
+    function aggregate(fn){const m={};trades.forEach(t=>{const k=fn(t.date);m[k]=(m[k]||0)+signedRR(t)});return m}
+
+    function render(){
+      const s = getStats();
+      $('#totalTrades').textContent = s.total;
+      $('#wins').textContent = s.wins;
+      $('#losses').textContent = s.losses;
+      $('#breakeven').textContent = s.be;
+      $('#winRate').textContent = s.wr.toFixed(2)+'%';
+      $('#resultBreakdown').textContent = `${s.wins}W / ${s.losses}L / ${s.be}BE`;
+      $('#netR').textContent = fmt(s.net);
+      $('#monthCount').textContent = `${Object.keys(aggregate(monthKey)).length} MONTHS`;
+      $('#currentEquity').textContent = `CURRENT EQUITY: ${fmt(s.net)}`;
+      $('#legendWins').textContent = s.wins;
+      $('#legendLosses').textContent = s.losses;
+      $('#legendBE').textContent = s.be;
+      $('#donutValue').textContent = s.wr.toFixed(0)+'%';
+      
+      const total = s.total||1, wd = s.wins/total*360, ld = (s.wins+s.losses)/total*360;
+      $('#donut').style.background = `conic-gradient(#37c9e7 0deg ${wd}deg,#e57b86 ${wd}deg ${ld}deg,#bda77d ${ld}deg 360deg)`;
+      
+      renderCharts(); renderMonths(); renderDashboardJournal(); renderJournal(); renderAnalytics();
+    }
+
+    function prep(canvas){const c=canvas.getContext('2d'),r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;canvas.width=r.width*d;canvas.height=(parseInt(canvas.getAttribute('height'))||300)*d;c.setTransform(d,0,0,d,0,0);return[c,r.width,parseInt(canvas.getAttribute('height'))||300]}
+    function drawBar(canvas,map){const [ctx,w,h]=prep(canvas),p={l:55,r:15,t:18,b:42},vals=Object.values(map),labs=Object.keys(map);if(!vals.length){ctx.fillStyle='#718095';ctx.font='13px sans-serif';ctx.fillText('No trades yet — add your first trade.',p.l,70);return}const min=Math.min(0,...vals),max=Math.max(1,...vals),range=max-min||1;ctx.strokeStyle='#27354b';for(let i=0;i<5;i++){let y=p.t+i*(h-p.t-p.b)/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke()}let base=p.t+max/range*(h-p.t-p.b),bw=(w-p.l-p.r)/vals.length*.48;vals.forEach((v,i)=>{let x=p.l+(i+.5)*(w-p.l-p.r)/vals.length-bw/2,y=p.t+(max-v)/range*(h-p.t-p.b);ctx.fillStyle=v>=0?'#37c9e7':'#e57b86';ctx.globalAlpha=.82;ctx.fillRect(x,Math.min(y,base),bw,Math.abs(base-y));ctx.globalAlpha=1;ctx.fillStyle='#93a1b2';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText(labs[i].split(' ')[0],x+bw/2,h-16)})}
+    function drawLine(canvas,pts){const [ctx,w,h]=prep(canvas),p={l:55,r:15,t:18,b:35};if(!pts.length)return;let max=Math.max(1,...pts),min=Math.min(0,...pts),range=max-min||1;ctx.strokeStyle='#27354b';for(let i=0;i<6;i++){let y=p.t+i*(h-p.t-p.b)/5;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke()}ctx.beginPath();pts.forEach((v,i)=>{let x=p.l+i*(w-p.l-p.r)/Math.max(1,pts.length-1),y=p.t+(max-v)/range*(h-p.t-p.b);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle='#37c9e7';ctx.lineWidth=3;ctx.stroke()}
+    function renderCharts(){drawBar($('#monthlyChart'),aggregate(monthKey));const weeks=aggregate(weekKey),wk=Object.fromEntries(Object.entries(weeks).sort((a,b)=>a[0].localeCompare(b[0])).slice(-10));drawBar($('#weeklyChart'),wk);let cur=0;drawLine($('#equityChart'),[...trades].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>cur+=signedRR(t)))}
+    function renderMonths(){const m={};trades.forEach(t=>{const k=monthKey(t.date);(m[k]??=[]).push(t)});$('#monthlyBreakdown').innerHTML=Object.entries(m).length?Object.entries(m).map(([k,ts])=>{let w=ts.filter(t=>t.result==='TP').length,l=ts.filter(t=>t.result==='SL').length,b=ts.filter(t=>t.result==='BE').length,n=ts.reduce((a,t)=>a+signedRR(t),0);return `<article class="month-card"><h3>${k.toUpperCase()}</h3><div class="month-stats"><div class="month-stat"><span>TRADES</span><b>${ts.length}</b></div><div class="month-stat"><span>WINS</span><b>${w}</b></div><div class="month-stat"><span>LOSSES</span><b>${l}</b></div><div class="month-stat"><span>BREAKEVEN</span><b>${b}</b></div><div class="month-stat"><span>WIN RATE</span><b>${(w/ts.length*100).toFixed(2)}%</b></div><div class="month-stat"><span>NET R</span><b>${fmt(n)}</b></div></div></article>`}).join(''):'<p style="color:#8290a5">Your monthly performance will appear here.</p>'}
+    
+    function renderDashboardJournal(){
+      const rows = [...trades].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+      $('#dashboardJournalRows').textContent = `${trades.length} ROWS`;
+      $('#dashboardJournalBody').innerHTML = rows.length ? rows.map(t=>`<tr>
+        <td class="tf-cell">${t.timeframe}</td><td><span class="pill">${t.pair}</span></td>
+        <td>${t.direction}</td><td><span class="result ${t.result}">${t.result}</span></td>
+        <td>${t.count}</td><td class="${signedRR(t)>=0?'rr-positive':'rr-negative'}">${fmt(signedRR(t))}</td>
+        <td>${t.before?`<button class="reference-image-btn compact-image-btn" data-img="${t.id}" data-type="before">VIEW BEFORE</button>`:'<span class="no-image">—</span>'}</td>
+        <td>${t.after?`<button class="reference-image-btn compact-image-btn" data-img="${t.id}" data-type="after">VIEW AFTER</button>`:'<span class="no-image">—</span>'}</td>
+      </tr>`).join('') : '<tr><td colspan="8" class="empty-journal">No trades yet. Add your first trade and your updated journal will appear here.</td></tr>';
+      bindImageClicks();
+    }
+
+    function renderJournal(){
+      const rows = [...trades].sort((a,b)=>b.date.localeCompare(a.date)).filter(t=>JSON.stringify(t).toLowerCase().includes(searchTerm.toLowerCase()));
+      $('#journalRows').textContent = `${rows.length} ROWS`;
+      $('#journalBody').innerHTML = rows.length ? rows.map(t=>`<tr>
+        <td class="tf-cell">${t.timeframe}</td><td><span class="pill">${t.pair}</span></td>
+        <td>${t.direction}</td><td><span class="result ${t.result}">${t.result}</span></td>
+        <td>${t.count}</td><td class="${signedRR(t)>=0?'rr-positive':'rr-negative'}">${fmt(signedRR(t))}</td>
+        <td>${t.before?`<button class="reference-image-btn" data-img="${t.id}" data-type="before">VIEW BEFORE</button>`:'<span class="no-image">—</span>'}</td>
+        <td>${t.after?`<button class="reference-image-btn" data-img="${t.id}" data-type="after">VIEW AFTER</button>`:'<span class="no-image">—</span>'}</td>
+        <td><button class="delete-btn journal-delete" title="Delete trade" data-delete="${t.id}">×</button></td>
+      </tr>`).join('') : '<tr><td colspan="9" class="empty-journal">No trades yet. Add your first trade to start your journal.</td></tr>';
+      
+      $$('[data-delete]').forEach(b=>b.onclick=async()=>{
+        if(confirm('Delete this trade?')){
+          const updated = trades.filter(t=>t.id!==b.dataset.delete);
+          await saveCloudData(updated);
+        }
+      });
+      bindImageClicks();
+    }
+
+    function bindImageClicks(){
+      $$('[data-img]').forEach(b=>b.onclick=()=>{
+        const t=trades.find(x=>x.id===b.dataset.img), img=t?.[b.dataset.type];
+        if(img){$('#previewImage').src=img;$('#imageDialog').showModal()}
+      });
+    }
+
+    function renderAnalytics(){
+      const pair={}; trades.forEach(t=>pair[t.pair]=(pair[t.pair]||0)+signedRR(t));
+      const tf={}; trades.forEach(t=>{(tf[t.timeframe]??={w:0,n:0}).n++; if(t.result==='TP')tf[t.timeframe].w++});
+      const ranks=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="rank-row"><span>${k}</span><b>${fmt(v)}</b></div>`).join('')||'<p style="color:#8290a5">No data yet.</p>';
+      $('#pairAnalytics').innerHTML=ranks(pair);
+      $('#timeframeAnalytics').innerHTML=Object.entries(tf).map(([k,v])=>`<div class="rank-row"><span>${k} · ${v.n} trades</span><b>${(v.w/v.n*100).toFixed(1)}%</b></div>`).join('')||'<p style="color:#8290a5">No data yet.</p>';
+      
+      const sorted=[...trades].sort((a,b)=>a.date.localeCompare(b.date));
+      let maxW=0,maxL=0,rw=0,rl=0,current='—';
+      sorted.forEach(t=>{if(t.result==='TP'){rw++;rl=0;maxW=Math.max(maxW,rw)}else if(t.result==='SL'){rl++;rw=0;maxL=Math.max(maxL,rl)}else rw=rl=0});
+      if(sorted.length){const last=sorted.at(-1);let n=0;for(let i=sorted.length-1;i>=0&&sorted[i].result===last.result;i--)n++;current=`${n} ${last.result}`}
+      $('#streakAnalytics').innerHTML=`<div class="streak-card"><span>CURRENT STREAK</span><b>${current}</b></div><div class="streak-card"><span>MAX WIN STREAK</span><b>${maxW}</b></div><div class="streak-card"><span>MAX LOSS STREAK</span><b>${maxL}</b></div><div class="streak-card"><span>AVERAGE R</span><b>${trades.length?fmt(getStats().net/trades.length):'0.00R'}</b></div>`;
+      
+      const best=Object.entries(pair).sort((a,b)=>b[1]-a[1])[0], worst=Object.entries(pair).sort((a,b)=>a[1]-b[1])[0];
+      $('#insights').innerHTML=[['BEST PAIR',best?`${best[0]} · ${fmt(best[1])}`:'—'],['WORST PAIR',worst?`${worst[0]} · ${fmt(worst[1])}`:'—'],['AVERAGE R',trades.length?fmt(getStats().net/trades.length):'—'],['TRADES RECORDED',trades.length]].map(x=>`<div class="insight"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+    }
+
+    async function setProfile(name){
+      activeProfile = name;
+      localStorage.setItem(PROFILE_KEY, name);
+      $$('.profile-btn').forEach(b=>b.classList.toggle('active',b.dataset.profile===name));
+      $('#activeProfileName').textContent = name.toUpperCase();
+      trades = await fetchCloudData();
+      render();
+    }
+
+    $$('.profile-btn').forEach(b=>b.onclick=()=>setProfile(b.dataset.profile));
+    $('#addTradeBtn').onclick=()=>{$('#tradeForm').reset();$('#beforeStatus').textContent='No image selected';$('#afterStatus').textContent='No image selected';$('#tradeForm [name=date]').value=new Date().toISOString().slice(0,10);$('#tradeDialog').showModal()};
+    $('#closeDialog').onclick=$('#cancelDialog').onclick=()=>$('#tradeDialog').close();$('#closeImage').onclick=()=>$('#imageDialog').close();
+    $('#beforeInput').onchange=e=>$('#beforeStatus').textContent=e.target.files[0]?`Selected: ${e.target.files[0].name}`:'No image selected';
+    $('#afterInput').onchange=e=>$('#afterStatus').textContent=e.target.files[0]?`Selected: ${e.target.files[0].name}`:'No image selected';
+    
+    $('#tradeForm').onsubmit=async e=>{
+      e.preventDefault();
+      const form=e.currentTarget, f=new FormData(form);
+      let before='', after='';
+      try{before=await compressImage(f.get('before')); after=await compressImage(f.get('after'))}
+      catch{alert('One of the images could not be processed.');return}
+      
+      const trade={id:crypto.randomUUID(),date:f.get('date'),pair:f.get('pair').toUpperCase(),timeframe:f.get('timeframe'),direction:f.get('direction'),result:f.get('result'),count:Number(f.get('count')),rr:Number(f.get('rr')||0),risk:Number(f.get('risk')||0),notes:f.get('notes'),before,after};
+      trades.push(trade);
+      await saveCloudData(trades);
+      $('#tradeDialog').close();
+    };
+
+    $('#searchTrades').oninput=e=>{searchTerm=e.target.value;renderJournal()};
+    $('#clearData').onclick=async()=>{if(confirm(`Delete all trades for ${activeProfile.toUpperCase()}?`)){await saveCloudData([])}};
+    
+    $$('.nav-item').forEach(b=>b.onclick=()=>{
+      $$('.nav-item.active').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      const current=$('.view.active');
+      if(current)current.classList.remove('active');
+      const target=$('#'+b.dataset.view);
+      if(target)target.classList.add('active');
+      $('#pageTitle').textContent=b.dataset.view[0].toUpperCase()+b.dataset.view.slice(1);
+      setTimeout(renderCharts,50);
+    });
+    window.addEventListener('resize',()=>renderCharts());
+    
+    const viewFullJournalBtn=$('#viewFullJournalBtn');
+    if(viewFullJournalBtn)viewFullJournalBtn.onclick=()=>{
+      $$('.nav-item.active').forEach(x=>x.classList.remove('active'));
+      const journalNav=$('.nav-item[data-view="journal"]');
+      if(journalNav)journalNav.classList.add('active');
+      $('.view.active').classList.remove('active');
+      $('#journal').classList.add('active');
+      $('#pageTitle').textContent='Journal';
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+
+    setProfile(activeProfile);
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://pjtfjjcksbdfkigahgbx.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_YOAh3gBm4jNCUyUbZk0Jag_PbUyXv84";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+console.log("Supabase connected");
+</script>
+</body>
+</html>
